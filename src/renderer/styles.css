@@ -1,0 +1,330 @@
+:root {
+    --bg-dark: #2e1a47;
+    /* Back to Deep Universe Purple */
+    --bg-panel: #3a2155;
+    --text-primary: #ffffff;
+    --accent-cyan: #d699ff;
+    /* Swapped Cyan for Light Purple/Pink */
+    --accent-purple: #9d46ff;
+    --grid-color: rgba(214, 153, 255, 0.1);
+    /* Purple grid */
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    background-color: rgba(0, 0, 0, 0);
+    /* Transparent for electron frame if needed, but handled by frame */
+    font-family: 'Press Start 2P', monospace;
+    height: 100vh;
+    overflow: hidden;
+    user-select: none;
+    color: var(--text-primary);
+}
+
+/* Galaxy Animation */
+@keyframes moveStars {
+    from {
+        transform: translateY(0);
+    }
+
+    to {
+        transform: translateY(-100vh);
+    }
+}
+
+.stars-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    z-index: 0;
+    /* Bring it to valid layer */
+    /* Deep space gradient background here to serve as main BG */
+    background: radial-gradient(ellipse at bottom, #1b2735 0%, #090a0f 100%);
+    pointer-events: none;
+}
+
+/* Function to generate random stars would be cool, but for CSS only we use box-shadows */
+/* We'll use a simple background image approach for performance/simplicity in this tool context, 
+   or the box-shadow trick. Let's use a simple subtle box-shadow trick on pseudo elements */
+
+.stars-sm,
+.stars-md {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+.stars-sm {
+    background: transparent;
+    box-shadow:
+        10px 10px #fff, 20px 50px #fff, 50px 80px #fff, 120px 20px #fff,
+        200px 30px #fff, 250px 180px #ffffff, 300px 50px #fff, 350px 120px #fff;
+    animation: moveStars 50s linear infinite;
+    opacity: 0.8;
+    /* Much brighter */
+    width: 2px;
+    height: 2px;
+}
+
+.stars-md {
+    background: transparent;
+    box-shadow:
+        15px 150px #d699ff, 100px 200px #ff99cc, 180px 10px #d699ff, 320px 250px #99ccff;
+    animation: moveStars 100s linear infinite;
+    opacity: 0.7;
+    /* Much brighter */
+    width: 3px;
+    height: 3px;
+}
+
+/* Ensure background repeats for the loop? 
+   Actually, the box-shadow trick is better if generated, but manually writing it is tedious.
+   Let's try a simple CSS radial gradient pattern that moves. */
+
+
+.terminal-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    /* Subtle scanline, removed heavy gradient */
+    background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.1) 50%);
+    background-size: 100% 4px;
+    pointer-events: none;
+    z-index: 10;
+    opacity: 0.3;
+}
+
+.window-frame {
+    /* Made mostly transparent so galaxy shows through */
+    background-color: rgba(46, 26, 71, 0.3);
+    backdrop-filter: blur(1px);
+    /* Slight blur for readability */
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    border: 2px solid var(--accent-cyan);
+    box-sizing: border-box;
+    box-shadow: 0 0 15px rgba(214, 153, 255, 0.4);
+    border-radius: 6px;
+    /* Slight rounded corners */
+    position: relative;
+    z-index: 1;
+}
+
+/* Header */
+.header {
+    -webkit-app-region: drag;
+    height: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 10px;
+    border-bottom: 1px solid rgba(214, 153, 255, 0.2);
+    background: rgba(46, 26, 71, 0.5);
+    /* Slightly darker header */
+}
+
+.status-indicator {
+    width: 8px;
+    height: 8px;
+    background-color: var(--accent-cyan);
+    border-radius: 50%;
+    box-shadow: 0 0 5px var(--accent-cyan);
+}
+
+.terminal-title {
+    font-size: 8px;
+    color: rgba(255, 255, 255, 0.6);
+    letter-spacing: 1px;
+}
+
+.window-controls {
+    display: flex;
+    gap: 8px;
+    -webkit-app-region: no-drag;
+}
+
+.control-btn {
+    background: transparent;
+    border: none;
+    color: var(--accent-cyan);
+    font-family: inherit;
+    font-size: 10px;
+    cursor: pointer;
+    opacity: 0.7;
+    transition: opacity 0.2s;
+}
+
+.control-btn:hover {
+    opacity: 1;
+    text-shadow: 0 0 5px var(--accent-cyan);
+}
+
+#pin-btn.active {
+    color: #00ff00;
+    text-shadow: 0 0 5px #00ff00;
+}
+
+#back-btn {
+    -webkit-app-region: no-drag;
+    /* Critical fix for clicking in drag region */
+    font-size: 6px;
+    /* Smaller */
+    padding: 0 4px;
+    letter-spacing: 0px;
+    opacity: 0.8;
+}
+
+/* Main Content */
+.main-display {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 20px;
+    /* Grid removed! */
+    background: transparent;
+}
+
+#quote-text {
+    font-size: 13px;
+    line-height: 1.6;
+    text-align: center;
+    margin: 0;
+    /* Removed bold and hard shadow for cleaner read */
+    text-shadow: 0 0 4px rgba(255, 255, 255, 0.5);
+    /* Soft glow like before */
+    font-weight: normal;
+}
+
+/* Category Grid */
+.category-view {
+    display: flex;
+    align-items: center;
+    /* Center vertically */
+    justify-content: center;
+}
+
+.category-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    width: 90%;
+    padding: 10px 0;
+}
+
+.cat-btn {
+    background: rgba(46, 26, 71, 0.6);
+    border: 1px solid var(--accent-cyan);
+    color: var(--accent-cyan);
+    font-family: inherit;
+    font-size: 8px;
+    /* Small text for pixel art */
+    padding: 8px 4px;
+    cursor: pointer;
+    text-align: center;
+    transition: all 0.2s;
+    box-shadow: 0 0 5px rgba(214, 153, 255, 0.1);
+}
+
+.cat-btn:hover {
+    background: rgba(214, 153, 255, 0.2);
+    box-shadow: 0 0 10px var(--accent-cyan);
+    transform: translateY(-1px);
+}
+
+.cat-btn:active {
+    transform: translateY(1px);
+}
+
+/* Quote View */
+.quote-view {
+    /* Same layout properties as main-display default, but explicit for toggling */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Footer / Sync Panel */
+.footer-panel {
+    height: 50px;
+    background: rgba(255, 255, 255, 0.05);
+    border-top: 1px solid rgba(94, 252, 232, 0.2);
+    display: flex;
+    align-items: center;
+    padding: 0 10px;
+    gap: 10px;
+}
+
+.sync-container {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 4px;
+}
+
+.sync-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 6px;
+    color: rgba(183, 102, 255, 0.8);
+}
+
+.progress-track {
+    height: 4px;
+    background: rgba(0, 0, 0, 0.5);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.progress-fill {
+    height: 100%;
+    width: 0%;
+    background: var(--accent-purple);
+    box-shadow: 0 0 5px var(--accent-purple);
+    transition: width 0.5s ease;
+}
+
+.coord-label {
+    font-size: 5px;
+    color: rgba(255, 255, 255, 0.2);
+}
+
+.refresh-btn {
+    width: 30px;
+    height: 30px;
+    background: rgba(183, 102, 255, 0.1);
+    border: 1px solid var(--accent-purple);
+    color: var(--accent-purple);
+    font-family: inherit;
+    font-size: 14px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+    -webkit-app-region: no-drag;
+}
+
+.refresh-btn:hover {
+    background: rgba(183, 102, 255, 0.3);
+    box-shadow: 0 0 8px var(--accent-purple);
+}
+
+.refresh-btn:active {
+    transform: scale(0.95);
+}

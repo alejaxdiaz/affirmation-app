@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Affirmations</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="stars-container">
+        <div class="stars-sm"></div>
+        <div class="stars-md"></div>
+    </div>
+    <div class="terminal-overlay"></div>
+
+    <div class="window-frame">
+        <!-- Header -->
+        <div class="header">
+            <div style="display: flex; align-items: center; gap: 8px;">
+                <div class="status-indicator"></div>
+                <!-- Back Button (Hidden on Home) -->
+                <button id="back-btn" class="control-btn" style="display: none;">&lt; BACK</button>
+            </div>
+            <span class="terminal-title">TERMINAL_AFFIRMATION</span>
+            <div class="window-controls">
+                <button id="pin-btn" class="control-btn" title="Stay on Top">📌</button>
+                <button id="close-btn" class="control-btn">X</button>
+            </div>
+        </div>
+
+        <!-- Home View: Category Selection -->
+        <div id="view-home" class="main-display category-view">
+            <div class="category-grid">
+                <button class="cat-btn" data-category="growth">Growth & Mindset</button>
+                <button class="cat-btn" data-category="resilience">Resilience</button>
+                <button class="cat-btn" data-category="mindfulness">Mindfulness</button>
+                <button class="cat-btn" data-category="selfworth">Self-Worth</button>
+                <button class="cat-btn" data-category="abundance">Abundance</button>
+                <button class="cat-btn" data-category="health">Health</button>
+            </div>
+        </div>
+
+        <!-- Quote View: Affirmation Display -->
+        <div id="view-quote" class="main-display quote-view" style="display: none;">
+            <div id="quote-container">
+                <p id="quote-text">INITIALIZING...</p>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer-panel">
+            <div class="sync-container">
+                <div class="sync-label">
+                    <span>SYNC STATUS</span>
+                    <span id="sync-percent">100%</span>
+                </div>
+                <div class="progress-track">
+                    <div id="progress-fill" class="progress-fill"></div>
+                </div>
+                <div class="coord-label">COORD: 45.92 / -12.04</div>
+            </div>
+            <!-- Refresh button only active in Quote View usually, but fine to keep globally enabled -->
+            <button id="refresh-btn" class="refresh-btn">
+                ↻
+            </button>
+        </div>
+    </div>
+    <script src="renderer.js"></script>
+</body>
+
+</html>
