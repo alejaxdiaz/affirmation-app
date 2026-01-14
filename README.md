@@ -2,8 +2,7 @@
 
 A cute, pixel-art style desktop application to keep you motivated, focused, and positive. Built with Electron.
 
-![App Screenshot](assets/icon.png) 
-*(Note: Replace with a real screenshot of the app)*
+<img width="1536" height="1024" alt="image" src="https://github.com/user-attachments/assets/9fc830d3-bfa2-4687-b038-7a3cfe1c5968" />
 
 ## 🚀 Features
 
