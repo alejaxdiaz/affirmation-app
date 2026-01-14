@@ -17,7 +17,7 @@ A cute, pixel-art style desktop application to keep you motivated, focused, and 
  Clone the repository and install dependencies:
 
 ```bash
-git clone https://github.com/yourusername/affirmation-app.git
+git clone https://github.com/alejaxdiaz/affirmation-app.git
 cd affirmation-app
 npm install
 ```
